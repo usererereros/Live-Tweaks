@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UltraBoost PC Optimizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(0,0,0,0.6);
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background: #28a745;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #progressBar {
+      width: 100%;
+      background: #555;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    #progress {
+      width: 0%;
+      height: 20px;
+      background: #28a745;
+      border-radius: 5px;
+    }
+
+    iframe {
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="main">
+  <h1>UltraBoost PC Optimizer</h1>
+  <p>Boost your PC performance by up to <strong>300%</strong> instantly!</p>
+
+  <button class="btn" onclick="startDownload()">Download Now</button>
+
+  <div id="progressBar" class="hidden">
+    <div id="progress"></div>
+  </div>
+
+  <p id="status" class="hidden">Optimizing system...</p>
+</div>
+
+<div id="videoSection" class="hidden">
+  <h2>Your download is ready!</h2>
+  <p>Having trouble? Watch this tutorial to learn how to use the optimizer:</p>
+  
+  <a href="https://youtube.com/shorts/cDTVbEFkiuk?si=LO_ddrpASH5sJAfb" target="_blank">
+    ▶ Watch Setup Tutorial
+  </a>
+</div>
+
+<script>
+function startDownload() {
+  document.getElementById("progressBar").classList.remove("hidden");
+  document.getElementById("status").classList.remove("hidden");
+
+  let progress = 0;
+  let bar = document.getElementById("progress");
+
+  let interval = setInterval(() => {
+    progress += Math.random() * 15;
+    bar.style.width = progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      document.getElementById("main").classList.add("hidden");
+      document.getElementById("videoSection").classList.remove("hidden");
+
+      // Rickroll embedded autoplay
+      document.getElementById("videoFrame").src =
+        "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+    }
+  }, 300);
+}
+</script>
+
+</body>
+</html>
